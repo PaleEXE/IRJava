@@ -25,7 +25,7 @@ public class MixAnalyzerTest {
                 .addTokenFilter(TokenFilterType.STOP_EN) // removes "the"
                 .build();
 
-        List<String> terms = a.analyze(text).stream().map(t -> t.term).toList();
+        List<String> terms = a.analyze(text).stream().map(Token::term).toList();
         assertEquals(List.of("resume", "it's", "best"), terms);
     }
 
@@ -38,7 +38,7 @@ public class MixAnalyzerTest {
                 .addTokenFilter(TokenFilterType.EDGE_NGRAM_1_3)    // ngrams on remaining terms
                 .build();
 
-        List<String> terms = a.analyze("The Flow").stream().map(t -> t.term).toList();
+        List<String> terms = a.analyze("The Flow").stream().map(t -> t.term()).toList();
         // "The" removed, "Flow" -> "flow" -> edge ngrams: f, fl, flo
         assertEquals(List.of("f", "fl", "flo"), terms);
     }
@@ -52,7 +52,7 @@ public class MixAnalyzerTest {
                 .addTokenFilter(TokenFilterType.PORTER_LITE)
                 .build();
 
-        List<String> terms = a.analyze("Running runners tested").stream().map(t -> t.term).toList();
+        List<String> terms = a.analyze("Running runners tested").stream().map(Token::term).toList();
         // With lite rules: running->run, runners->runner (strip trailing 's'), tested->test
         assertEquals(List.of("run", "runner", "test"), terms);
     }
@@ -67,7 +67,7 @@ public class MixAnalyzerTest {
                 .addTokenFilter(TokenFilterType.STOP_EN) // will NOT remove "it's" (single token)
                 .build();
 
-        List<String> terms = a.analyze("He said: “Hello” — It’s fine.").stream().map(t -> t.term).toList();
+        List<String> terms = a.analyze("He said: “Hello” — It’s fine.").stream().map(t -> t.term()).toList();
         // After mapping: quotes become straight; stop_en removes only standalone stopwords (none here)
         assertEquals(List.of("he", "said", "hello", "it's", "fine"), terms);
     }
@@ -79,8 +79,8 @@ public class MixAnalyzerTest {
                 .addTokenFilter(TokenFilterType.LOWERCASE)
                 .build();
 
-        assertEquals(List.of(), a.analyze(null).stream().map(t -> t.term).toList());
-        assertEquals(List.of(), a.analyze("").stream().map(t -> t.term).toList());
-        assertEquals(List.of(), a.analyze("   \t\n ").stream().map(t -> t.term).toList());
+        assertEquals(List.of(), a.analyze(null).stream().map(Token::term).toList());
+        assertEquals(List.of(), a.analyze("").stream().map(Token::term).toList());
+        assertEquals(List.of(), a.analyze("   \t\n ").stream().map(Token::term).toList());
     }
 }

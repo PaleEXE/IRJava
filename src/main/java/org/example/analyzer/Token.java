@@ -1,10 +1,15 @@
 package org.example.analyzer;
 
-public class Token {
-    public final String term;
+import java.util.ArrayList;
+import java.util.List;
 
-    public Token(String term) {
-        this.term = term;
+public record Token(String term) {
+    static public List<Token> fromArrayString(String[] input) {
+        List<Token> result = new ArrayList<>();
+        for (String term : input) {
+            result.add(new Token(term));
+        }
+        return result;
     }
 
     @Override

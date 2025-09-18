@@ -14,11 +14,11 @@ public class RegistryPredefinedTest {
         Analyzer english  = AnalyzerRegistry.get("english");
 
         List<String> t1 = standard.analyze("<h1>Résumé—Examples</h1>")
-                .stream().map(t -> t.term).toList();
+                .stream().map(Token::term).toList();
         assertEquals(List.of("resume","examples"), t1);
 
         List<String> t2 = english.analyze("It’s the running tests")
-                .stream().map(t -> t.term).toList();
+                .stream().map(t -> t.term()).toList();
         assertEquals(List.of("it's","run","test"), t2);
     }
 }

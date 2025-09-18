@@ -18,7 +18,7 @@ public class AnalyzerNgramTest {
                 .addTokenFilter(TokenFilterType.EDGE_NGRAM_1_3)
                 .build();
 
-        List<String> terms = a.analyze("Flow").stream().map(t -> t.term).toList();
+        List<String> terms = a.analyze("Flow").stream().map(Token::term).toList();
 
         assertEquals(List.of("f","fl","flo"), terms);
     }

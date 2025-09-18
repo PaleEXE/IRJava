@@ -23,7 +23,7 @@ public class AnalyzerStandardTest {
                 .addTokenFilter(TokenFilterType.ASCII_FOLD)
                 .build();
 
-        List<String> terms = a.analyze(text).stream().map(t -> t.term).toList();
+        List<String> terms = a.analyze(text).stream().map(Token::term).toList();
 
         assertEquals(List.of("hello","world","it's","a","test"), terms);
     }
